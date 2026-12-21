@@ -1,0 +1,22 @@
+{
+  "title": "How Many Labels Keep EM Fast When Follow-Up Fails?",
+  "description": "A study records a category for everyone and obtains exact labels by random follow-up within categories. Which categories should it sample if whole follow-up channels can fail? We study local population expectation–maximization in finite exponential families whose record weights are real powers of a rarity parameter t times positive constants. We give a finite test for the number of modes meeting a prescribed gap threshold after every allowed failure. One row of the test identifies a worst failure. The same rows give the optimal exponent of expected labeling cost. In a three-channel study, allowing one failure raises the minimum setup price from 2 to 5 and changes the label cost from order t³ to order t². With full follow-up, minimum-price selection for a constant gap is fixed-parameter tractable in the dimension and failure budget. Allowing any fixed positive rational power of slowdown makes the decision problem W[1]-hard in the dimension even without failures.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "expectation maximization",
+    "two-phase sampling",
+    "missing information",
+    "study design"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

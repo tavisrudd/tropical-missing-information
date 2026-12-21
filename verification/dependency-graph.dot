@@ -1,0 +1,31 @@
+digraph manuscript {
+  rankdir=BT;
+  node [shape=box, style=filled];
+  "ex:cells" [fillcolor="#ffffff", tooltip="absent"];
+  "prop:em" [fillcolor="#ffffff", tooltip="absent"];
+  "thm:reveal" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-cuts" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-named" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-normalize" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-portfolio" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-positive" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-sampling" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-small" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-zero" [fillcolor="#ffffff", tooltip="absent"];
+  "clique" [shape=note, fillcolor="#eeeeee"];
+  "clique" -> "tm-positive" [style=dotted];
+  "ex:cells" -> "tm-portfolio" [style=dashed];
+  "prop:em" -> "tm-portfolio" [style=solid];
+  "prop:em" -> "tm-positive" [style=solid];
+  "thm:reveal" -> "tm-named" [style=solid];
+  "thm:reveal" -> "tm-normalize" [style=solid];
+  "thm:reveal" -> "tm-portfolio" [style=solid];
+  "thm:reveal" -> "tm-positive" [style=solid];
+  "thm:reveal" -> "tm-sampling" [style=solid];
+  "tm-cuts" -> "tm-sampling" [style=solid];
+  "tm-cuts" -> "tm-small" [style=solid];
+  "tm-normalize" -> "tm-cuts" [style=solid];
+  "tm-normalize" -> "tm-small" [style=solid];
+  "tm-normalize" -> "tm-zero" [style=solid];
+  "tm-small" -> "tm-zero" [style=solid];
+}

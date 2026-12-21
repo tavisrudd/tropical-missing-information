@@ -1,0 +1,30 @@
+{
+  "schema": "tropical-missing-information-imported-sources-v1",
+  "sources": {
+    "clique": {
+      "citation": "DowneyFellows",
+      "version": "Author PDF at https://homepages.ecs.vuw.ac.nz/~downey/publications/2.pdf",
+      "pinpoint": "Author version, p. 14, CLIQUE and Corollary 3.2",
+      "used": "Deciding whether a graph contains a clique of the requested size is W[1]-hard in that size.",
+      "conventions": [
+        {
+          "aspect": "Problem",
+          "requirement": "Decide existence of a complete subgraph on the specified number of vertices.",
+          "matched": "Each pair of positions selects an oriented edge. Endpoint consistency gives the clique and a clique supplies all choices."
+        },
+        {
+          "aspect": "Parameter",
+          "requirement": "The requested size is the parameter.",
+          "matched": "The requested size is r. The final dimension is twice the sum of one, the number of slots and the number of checks, all functions of r."
+        },
+        {
+          "aspect": "Input",
+          "requirement": "An undirected graph and a positive integer.",
+          "matched": "We use a simple undirected graph, discard loops and parallel edges if necessary, and handle size one and sizes above the vertex count directly."
+        }
+      ],
+      "read_depth": "Partial. Definition of Clique, Theorem 3.1 and Corollary 3.2 in the author version.",
+      "sha256": "92eb6607ffdf4bc5d64729fee8afac2dc185d8f7d17a0f427fbfbeb1c52f0c44"
+    }
+  }
+}

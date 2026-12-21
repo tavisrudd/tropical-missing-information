@@ -1,0 +1,38 @@
+{
+  "context": "Suppose two laboratories can resolve the same missing distinction. One tests a rare category. The other has to screen a much larger group. How many extra tests must a study budget for if it needs to keep working when either laboratory closes?",
+  "figure": {
+    "title": "Which channel can replace the other?",
+    "text": "Remove the mixed cell, then the rare cell. In both cases the remaining channel can resolve the missing direction. Compare the number of visits on which it must make a sampling decision."
+  },
+  "results": [
+    [
+      "tm-portfolio",
+      "Compare the price of opening a backup with its operating cost."
+    ],
+    [
+      "tm-cuts",
+      "Identify a failure that leaves the least progress in the requested mode."
+    ],
+    [
+      "tm-sampling",
+      "Find the least order of spending that survives every allowed failure."
+    ],
+    [
+      "tm-small",
+      "Keep a bounded number of channels without losing any of the requested gap orders."
+    ],
+    [
+      "tm-zero",
+      "Choose a cheapest design for a constant gap."
+    ],
+    [
+      "tm-positive",
+      "See how allowing slower progress can encode a clique problem."
+    ]
+  ],
+  "matters": [
+    "The same cells that protect a direction also determine how often to sample. The mixed cell in the example receives many more visits than the rare cell.",
+    "A setup price opens a channel. The labeling bill depends on visits before any failure. Optimizing one bill can leave the other large."
+  ],
+  "related": []
+}

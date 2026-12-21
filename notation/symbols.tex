@@ -1,0 +1,568 @@
+% Two bills for one backup
+\ReaderSymbol{sec:portfolio}{t}
+  {Rarity parameter}{Positive real}
+  {The record weights depend on $t$. We compare rates and label costs as $t$ decreases to zero.}
+  {}{ex:cells}
+\ReaderDetail{sec:portfolio}{t}{restriction}
+  {Here $0<t\le 1$. The constants in order comparisons are uniform over the allowed failures.}
+\ReaderUse{paper-start}{sec:portfolio}{t}
+\ReaderSymbol{sec:portfolio}{x}
+  {First direction}{Coordinate unit vector}
+  {The baseline already supplies a gap of order $t$ along $x$. Channels $A$ and $B$ can improve it.}
+  {}{ex:cells}
+\ReaderSymbol{sec:portfolio}{y}
+  {Second direction}{Coordinate unit vector}
+  {Along $y$ the baseline gap is only of order $t^2$. Either $A$ or $C$ can supply the missing information.}
+  {}{ex:cells}
+\ReaderSymbol{sec:portfolio}{z}
+  {Third direction}{Coordinate unit vector}
+  {The baseline distinguishes the two signs of $z$, so this direction has gap one.}
+  {}{ex:cells}
+\ReaderSymbol{sec:portfolio}{A}
+  {Mixed cell}{Follow-up channel}
+  {The cell contains both signs of $x$ and both signs of $y$. Its setup price is 3.}
+  {}{ex:cells}
+\ReaderDetail{sec:portfolio}{A}{fact}
+  {Most visits have feature $\pm x$. Sampling to learn about $y$ also incurs a cost on those visits.}
+\ReaderSymbol{sec:portfolio}{B}
+  {First-axis cell}{Follow-up channel}
+  {This cell contains only the two signs of $x$. Opening it costs 2 and cannot improve the gap along $y$.}
+  {}{ex:cells}
+\ReaderSymbol{sec:portfolio}{C}
+  {Rare cell}{Follow-up channel}
+  {This cell contains only the two signs of $y$. Opening it costs 2. Its visit probability is of order $t^2$.}
+  {}{ex:cells}
+\ReaderSymbol{sec:portfolio}{u}
+  {Record feature}{Column vector}
+  {Each record in this example carries one of the six signed coordinate vectors. Distinct records can share a feature.}
+  {}{ex:cells}
+\ReaderSymbol{sec:portfolio}{\theta}
+  {Natural parameter}{Real column vector}
+  {The exponential family tilts each record weight by $\exp(\theta^\top u)$. The design point is $\theta=0$.}
+  {}{ex:cells}
+\ReaderDetail{sec:portfolio}{\theta}{restriction}
+  {The follow-up probabilities stay fixed when the parameter varies.}
+\ReaderSymbol{sec:portfolio}{\top}
+  {Transpose}{Matrix operation}
+  {Transposing the parameter vector makes $\theta^\top u$ the scalar product of the parameter and the record feature.}
+  {}{ex:cells}
+\ReaderSymbol{sec:portfolio}{\exp}
+  {Exponential}{Real function}
+  {The exponential of the scalar product multiplies the base weight before normalization over all records.}
+  {}{ex:cells}
+\ReaderSymbol{sec:portfolio}{a}
+  {Sampling in A}{Conditional probability}
+  {The chance of learning the exact record given a visit to cell $A$. The coin is independent of the record within that cell.}
+  {}{par:coins}
+\ReaderDetail{sec:portfolio}{a}{restriction}
+  {This probability may depend on $t$. It is zero if channel $A$ is unopened or has failed.}
+\ReaderSymbol{sec:portfolio}{b}
+  {Sampling in B}{Conditional probability}
+  {The chance of learning the exact record given a visit to cell $B$. The coin is independent of the record within that cell.}
+  {}{par:coins}
+\ReaderDetail{sec:portfolio}{b}{restriction}
+  {This probability may depend on $t$. It is zero if channel $B$ is unopened or has failed.}
+\ReaderSymbol{sec:portfolio}{c}
+  {Sampling in C}{Conditional probability}
+  {The chance of learning the exact record given a visit to cell $C$. The coin is independent of the record within that cell.}
+  {}{par:coins}
+\ReaderDetail{sec:portfolio}{c}{restriction}
+  {This probability may depend on $t$. It is zero if channel $C$ is unopened or has failed.}
+
+% From labels to local progress
+\ReaderSymbol{sec:rate}{u}
+  {Feature vector}{Random column vector}
+  {The feature of a record drawn from the finite exponential family. Its covariance gives the complete information.}
+  {}{sec:rate}
+\ReaderDetail{sec:rate}{u}{restriction}
+  {The possible feature values have full affine span.}
+\ReaderSymbol{sec:rate}{I}
+  {Complete information}{Positive definite matrix}
+  {The covariance of the record feature at the true parameter. It defines the inner product for the local EM rate.}
+  {}{sec:rate}
+\ReaderSymbol{sec:rate}{L}
+  {Missing information}{Positive semidefinite matrix}
+  {Average the conditional covariance of the feature over the true observation law. This leaves $I-L$ as observed information.}
+  {}{sec:rate}
+\ReaderSymbol{sec:rate}{I^{-1}L}
+  {Local EM derivative}{Linear operator}
+  {At the true parameter this operator propagates a small error to first order. Its largest eigenvalue is one minus the slowest gap.}
+  {}{prop:em}
+\ReaderDetail{sec:rate}{I^{-1}L}{restriction}
+  {This is a population calculation with the observation mechanism held fixed.}
+\ReaderSymbol{sec:rate}{q}
+  {Visit probability}{Probability}
+  {The probability that a record belongs to the specified cell at the design point.}
+  {}{thm:reveal}
+\ReaderSymbol{sec:rate}{p}
+  {Reveal probability}{Conditional probability}
+  {Given a visit to the cell, a coin with success probability $p$ decides whether to reveal the exact record.}
+  {}{thm:reveal}
+\ReaderDetail{sec:rate}{p}{restriction}
+  {The coin is independent of the hidden identity within the cell. The rule stays fixed as the parameter varies.}
+\ReaderSymbol{sec:rate}{V}
+  {Within-cell covariance}{Positive semidefinite matrix}
+  {The covariance of the feature given the cell, before any follow-up. Revealing a fraction $p$ of visits adds $pqV$ to observed information.}
+  {}{thm:reveal}
+\ReaderSymbol{sec:rate}{Z}
+  {Total weight}{Positive real}
+  {Sum the base weights at the design point, counting both signs of every listed pair. Dividing by $Z$ converts a record weight to a probability.}
+  {}{par:covariances}
+\ReaderSymbol{sec:rate}{\operatorname{diag}}
+  {Diagonal matrix}{Matrix constructor}
+  {The arguments give the diagonal entries in coordinate order $x,y,z$. All remaining entries are zero.}
+  {}{par:covariances}
+\ReaderUse{sec:rate}{sec:portfolio}{x}
+\ReaderUse{sec:rate}{sec:portfolio}{y}
+\ReaderUse{sec:rate}{sec:portfolio}{z}
+\ReaderUse{sec:rate}{sec:portfolio}{t}
+\ReaderUse{sec:rate}{sec:portfolio}{A}
+\ReaderUse{sec:rate}{sec:portfolio}{C}
+\ReaderUse{sec:rate}{sec:portfolio}{a}
+\ReaderUse{sec:rate}{sec:portfolio}{b}
+\ReaderUse{sec:rate}{sec:portfolio}{c}
+
+% sec:normalize
+\ReaderUse{sec:normalize}{sec:portfolio}{t}
+\ReaderSymbol{sec:normalize}{i}
+  {Record index}{Element of the finite sample space}
+  {Each record has a feature and a positive weight. Different records may have identical features.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{u_i}
+  {Record feature}{Real column vector}
+  {The feature determines how a parameter change tilts the weight of record $i$.}
+  {}{par:family}
+\ReaderDetail{sec:normalize}{u_i}{restriction}
+  {The entire collection of features spans the ambient space affinely.}
+\ReaderSymbol{sec:normalize}{\mathbb R}
+  {Real field}{Scalar field}
+  {The feature vectors have $d$ real coordinates.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{d}
+  {Feature dimension}{Positive integer}
+  {There are $d$ coordinates and $d$ local gaps. Full affine span makes complete information invertible.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{c_i}
+  {Weight coefficient}{Positive constant}
+  {The coefficient includes the contribution of the true parameter to the weight of record $i$.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{\alpha_i}
+  {Rarity exponent}{Nonnegative real}
+  {The weight of record $i$ varies as $t^{\alpha_i}$. Larger exponents give rarer records for small $t$.}
+  {}{par:family}
+\ReaderDetail{sec:normalize}{\alpha_i}{restriction}
+  {At least one record has exponent zero.}
+\ReaderSymbol{sec:normalize}{\theta}
+  {Parameter displacement}{Real column vector}
+  {This change in the natural parameter is measured from the true value already included in the weights.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{\exp}
+  {Exponential}{Real function}
+  {Exponentiating the inner product gives the factor by which the parameter displacement changes a record's weight.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{\top}
+  {Transpose}{Matrix operation}
+  {Transpose interchanges rows and columns. It forms both scalar products and transformed covariance matrices.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{j}
+  {Cell index}{Index of an observed category}
+  {The cell of a record is always observed. Its channel can reveal the exact record.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{P}
+  {Purchased channels}{Set of cell indices}
+  {Each member is one channel that can be used unless it fails. The design is chosen before the failures.}
+  {}{par:family}
+\ReaderSymbol{sec:normalize}{f}
+  {Failure budget}{Nonnegative integer}
+  {The study must meet its target after losing any set of at most $f$ purchased channels.}
+  {}{par:family}
+\ReaderDetail{sec:normalize}{f}{restriction}
+  {Failure removes follow-up for a whole cell and preserves the original cell observations.}
+\ReaderUse{sec:normalize}{sec:rate}{I}
+\ReaderUse{sec:normalize}{sec:rate}{L}
+\ReaderSymbol{sec:normalize}{O}
+  {Observed information}{Positive semidefinite matrix}
+  {Subtract the missing information $L$ from complete information $I$ for the surviving design.}
+  {}{par:gaps}
+\ReaderSymbol{sec:normalize}{g_1}
+  {Largest local gap}{Number in $[0,1]$}
+  {The fastest linearized direction removes this fraction of its error in one EM step.}
+  {}{par:gaps}
+\ReaderSymbol{sec:normalize}{g_d}
+  {Smallest local gap}{Number in $[0,1]$}
+  {This fraction measures progress along the slowest direction. Zero leaves a direction with no first-order progress.}
+  {}{par:gaps}
+\ReaderSymbol{sec:normalize}{k}
+  {Requested mode count}{Integer from $1$ to $d$}
+  {The design must protect at least $k$ local gaps above the required scale.}
+  {}{par:gaps}
+\ReaderDetail{sec:normalize}{k}{restriction}
+  {If $k<d$, the protected directions may change with the failed channels.}
+\ReaderSymbol{sec:normalize}{\gamma}
+  {Gap exponent}{Nonnegative real}
+  {The target is a lower bound by a fixed positive multiple of $t^\gamma$. Increasing the exponent allows slower progress.}
+  {}{par:gaps}
+\ReaderSymbol{sec:normalize}{g_k}
+  {Requested gap}{Number in $[0,1]$}
+  {Order the generalized eigenvalues of observed relative to complete information from largest to smallest, including zeros. This is entry $k$.}
+  {}{par:gaps}
+\ReaderSymbol{sec:normalize}{x}
+  {First coordinate direction}{Unit vector in the plane}
+  {Observing the sign within the first cell recovers information along this axis alone.}
+  {}{tm-named}
+\ReaderSymbol{sec:normalize}{y}
+  {Second coordinate direction}{Unit vector in the plane}
+  {The second cell resolves this axis, perpendicular to the first one.}
+  {}{tm-named}
+\ReaderSymbol{sec:normalize}{g_2}
+  {Second local gap}{Number in $[0,1]$}
+  {In the two-dimensional example this is the slowest gap. Losing either channel sends it to zero.}
+  {}{tm-named}
+\ReaderSymbol{sec:normalize}{u_*}
+  {Anchor feature}{Real column vector}
+  {The anchor is a record of exponent zero. Its probability stays bounded away from zero as $t$ decreases.}
+  {}{par:chart}
+\ReaderSymbol{sec:normalize}{D}
+  {Basis of feature differences}{Invertible matrix}
+  {The columns are the independent differences from the anchor retained in order of increasing rarity exponent.}
+  {}{par:chart}
+\ReaderSymbol{sec:normalize}{\beta_1}
+  {First retained exponent}{Nonnegative real}
+  {This is the rarity exponent of the first record whose difference from the anchor increases the span.}
+  {}{par:chart}
+\ReaderSymbol{sec:normalize}{\beta_d}
+  {Last retained exponent}{Nonnegative real}
+  {The final retained difference completes a basis. Its exponent is at least as large as all earlier retained exponents.}
+  {}{par:chart}
+\ReaderSymbol{sec:normalize}{W}
+  {Change of coordinates}{Invertible matrix depending on $t$}
+  {Express each difference in the chosen basis and rescale coordinates by their rarity powers. Complete information in these coordinates stays uniformly well conditioned.}
+  {}{par:chart}
+\ReaderSymbol{sec:normalize}{\operatorname{diag}}
+  {Diagonal matrix}{Matrix constructor}
+  {The listed entries rescale the chosen basis coordinates. Off-diagonal entries are zero.}
+  {}{par:chart}
+\ReaderSymbol{sec:normalize}{Z}
+  {Total weight}{Positive scalar}
+  {Sum all record weights at the true parameter. The presence of a record of exponent zero gives a positive limiting total.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{M}
+  {Weighted feature sum}{Real column vector}
+  {Sum the record features multiplied by their weights. Dividing by $Z$ gives the full mean.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{\rho_j}
+  {Visit exponent}{Nonnegative real}
+  {The least rarity exponent among records in cell $j$ determines how often that cell is visited.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{Z_j}
+  {Scaled cell weight}{Positive scalar}
+  {Divide the total weight in cell $j$ by $t^{\rho_j}$. The result has a finite positive limit.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{M_j}
+  {Scaled cell feature sum}{Real column vector}
+  {Divide the weighted feature sum for cell $j$ by $t^{\rho_j}$. The conditional mean in the cell is $M_j/Z_j$.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{F_0}
+  {Free block}{Matrix with one column per cell}
+  {These columns represent information in the observed cell means. They remain available after every failure.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{F_j}
+  {Follow-up block}{Matrix of pair differences}
+  {Each pair of distinct records in cell $j$ supplies a weighted column. The entire block is enabled or lost together.}
+  {}{par:blocks}
+\ReaderDetail{sec:normalize}{F_j}{restriction}
+  {A singleton cell has no pairs and supplies no additional information.}
+\ReaderSymbol{sec:normalize}{\ell}
+  {Second record index}{Member of the same cell}
+  {Each unordered pair of distinct records $i$ and $\ell$ within a cell contributes once.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{\alpha_\ell}
+  {Second record's rarity exponent}{Nonnegative real}
+  {Together with the first record's exponent and the cell visit exponent, this sets the weight of the pair column.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{u_\ell}
+  {Second record's feature}{Real column vector}
+  {Subtract this feature from the first to measure variation inside the cell.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{N}
+  {Global column count}{Positive integer}
+  {Count all free and optional columns before any purchase or failure, including columns of unpurchased cells.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{F}
+  {Survivor matrix}{Matrix with $d$ rows}
+  {Concatenate the free block and the blocks of the purchased channels that survive.}
+  {}{par:blocks}
+\ReaderSymbol{sec:normalize}{\asymp}
+  {Same order}{Two-sided comparison}
+  {Each quantity bounds the other up to fixed positive factors for small $t$. The factors work for every survivor choice.}
+  {}{tm-normalize}
+\ReaderSymbol{sec:normalize}{\sigma_k}
+  {Ordered singular value}{Nonnegative real}
+  {Order singular values from largest to smallest. This entry is zero if the rank is below $k$.}
+  {}{tm-normalize}
+\ReaderSymbol{sec:normalize}{c_\ell}
+  {Second record's weight coefficient}{Positive constant}
+  {The exact covariance contribution of the pair uses both records' coefficients. Their values are fixed as $t$ varies.}
+  {}{tm-normalize}
+
+% sec:cuts
+\ReaderUse{sec:cuts}{sec:portfolio}{t}
+\ReaderUse{sec:cuts}{sec:normalize}{k}
+\ReaderUse{sec:cuts}{sec:normalize}{f}
+\ReaderUse{sec:cuts}{sec:normalize}{P}
+\ReaderUse{sec:cuts}{sec:normalize}{j}
+\ReaderUse{sec:cuts}{sec:normalize}{F_j}
+\ReaderUse{sec:cuts}{sec:normalize}{N}
+\ReaderUse{sec:cuts}{sec:normalize}{g_k}
+\ReaderUse{sec:cuts}{sec:normalize}{\gamma}
+\ReaderUse{sec:cuts}{sec:normalize}{F}
+\ReaderUse{sec:cuts}{sec:normalize}{\sigma_k}
+\ReaderSymbol{sec:cuts}{\operatorname{ord}}
+  {Order at zero}{Real exponent or infinity}
+  {A positive quantity has order $h$ when its ratio to $t^h$ stays between two positive constants for small $t$. The zero quantity has order infinity.}
+  {}{par:probes}
+\ReaderSymbol{sec:cuts}{\infty}
+  {Infinite distance order}{Extended order}
+  {An identically vanishing distance gives this value. It also fills missing entries in a short row and represents an empty block.}
+  {}{par:probes}
+\ReaderSymbol{sec:cuts}{B}
+  {Probe tuple}{Independent list of $k-1$ columns}
+  {These columns determine a moving subspace against which every cell is tested. They can come from the full pool even if their channels are absent.}
+  {}{par:probes}
+\ReaderDetail{sec:cuts}{B}{restriction}
+  {The columns must be independent for every sufficiently small positive $t$. For $k=1$ the tuple is empty.}
+\ReaderSymbol{sec:cuts}{b(B,j)}
+  {Cell distance order}{Nonnegative exponent or infinity}
+  {Take the least order of distance from a column of cell $j$ to the span of probe tuple $B$. This gives one entry per cell, however many columns it has.}
+  {}{par:probes}
+\ReaderDetail{sec:cuts}{b(B,j)}{restriction}
+  {An empty block or one entirely in the span has infinite order.}
+\ReaderSymbol{sec:cuts}{v}
+  {Test column}{Real column vector}
+  {Measure the part of this column outside the span of the probe tuple. Appending it to the tuple gives the corresponding volume ratio.}
+  {}{par:probes}
+\ReaderSymbol{sec:cuts}{\operatorname{dist}}
+  {Distance to a subspace}{Nonnegative real}
+  {The Euclidean norm of the part of the test column perpendicular to the indicated span.}
+  {}{par:probes}
+\ReaderSymbol{sec:cuts}{\operatorname{span}}
+  {Linear span}{Subspace of feature coordinates}
+  {Take all real linear combinations of the tuple at the current value of $t$. The empty tuple spans the zero subspace.}
+  {}{par:probes}
+\ReaderSymbol{sec:cuts}{s(B)}
+  {Surviving order in a row}{Order statistic}
+  {Among purchased cells, sort the distance orders from smallest to largest and take position $f+1$. This is the best remaining distance order after deleting the first $f$ cells.}
+  {}{par:probes}
+\ReaderDetail{sec:cuts}{s(B)}{restriction}
+  {Count ties once per cell. Pad with infinity if fewer than $f+1$ cells were bought.}
+\ReaderSymbol{sec:cuts}{b(B,0)}
+  {Free distance order}{Nonnegative exponent or infinity}
+  {Take the least distance order for the always observed block relative to the span of tuple $B$. This entry survives every failure.}
+  {}{tm-cuts}
+\ReaderDetail{sec:cuts}{b(B,0)}{restriction}
+  {When twice this order is at most $\gamma$, the row needs no purchased channels.}
+\ReaderSymbol{sec:cuts}{R}
+  {Smallest maximum distance}{Nonnegative real}
+  {At fixed $t$, measure the largest distance among the survivor columns for each probe span, then take the smallest result over the spans.}
+  {}{tm-cuts}
+\ReaderSymbol{sec:cuts}{G}
+  {Augmented tuple}{Matrix of $k$ columns}
+  {Append one more survivor column to a maximum-volume tuple of $k-1$ surviving columns. Each facet gives another tuple of the same size as the original.}
+  {}{tm-cuts}
+
+% sec:sampling
+\ReaderUse{sec:sampling}{sec:portfolio}{t}
+\ReaderUse{sec:sampling}{sec:portfolio}{x}
+\ReaderUse{sec:sampling}{sec:portfolio}{y}
+\ReaderUse{sec:sampling}{sec:portfolio}{z}
+\ReaderUse{sec:sampling}{sec:portfolio}{A}
+\ReaderUse{sec:sampling}{sec:portfolio}{B}
+\ReaderUse{sec:sampling}{sec:portfolio}{C}
+\ReaderUse{sec:sampling}{sec:normalize}{j}
+\ReaderUse{sec:sampling}{sec:normalize}{\gamma}
+\ReaderUse{sec:sampling}{sec:normalize}{\rho_j}
+\ReaderUse{sec:sampling}{sec:normalize}{f}
+\ReaderUse{sec:sampling}{sec:normalize}{k}
+\ReaderUse{sec:sampling}{sec:cuts}{b(B,0)}
+\ReaderUse{sec:sampling}{sec:cuts}{b(B,j)}
+\ReaderSymbol{sec:sampling}{p_j}
+  {Sampling probability}{Number in $[0,1]$}
+  {Before any losses, choose the chance of revealing a record on each visit to purchased cell $j$. A failed channel supplies no follow-up.}
+  {}{par:spending}
+\ReaderDetail{sec:sampling}{p_j}{restriction}
+  {The coin is independent of the hidden record given the cell and stays fixed when differentiating the likelihood.}
+\ReaderSymbol{sec:sampling}{\lambda}
+  {Spending exponent}{Nonnegative real}
+  {Expected spending per observation before failure must be bounded above by a constant times $t^\lambda$. A larger exponent requires a smaller bill at small $t$.}
+  {}{par:spending}
+\ReaderDetail{sec:sampling}{\lambda}{restriction}
+  {This compares powers without optimizing their leading constants. Each successful follow-up has a fixed positive price.}
+\ReaderSymbol{sec:sampling}{\infty}
+  {Unbounded exponent}{Table convention}
+  {In the last row the target range has no upper endpoint. In a spending column the baseline suffices, so zero spending obeys every finite exponent bound.}
+  {}{sec:sampling}
+
+% Whole-cell compression
+\ReaderUse{sec:small}{sec:normalize}{F_0}
+\ReaderUse{sec:small}{sec:normalize}{P}
+\ReaderUse{sec:small}{sec:normalize}{k}
+\ReaderUse{sec:small}{sec:normalize}{d}
+\ReaderUse{sec:small}{sec:normalize}{f}
+\ReaderUse{sec:small}{sec:normalize}{\gamma}
+\ReaderUse{sec:small}{sec:portfolio}{t}
+\ReaderSymbol{sec:small}{h}{Free limiting rank}{Nonnegative integer}
+  {The rank of $F_0(0)$ counts the directions already protected at constant scale by the free observations.}{}{tm-small}
+\ReaderDetail{sec:small}{h}{restriction}
+  {Only the rank at zero can be subtracted here. A positive gap that vanishes with $t$ need not supply a uniformly bounded pivot.}
+\ReaderSymbol{sec:small}{Q}{Retained purchase}{Subset of purchased cells}
+  {The selected cells keep every gap order through index $k$ after each admissible failure. Their identities stabilize for small positive $t$.}{}{tm-small}
+\ReaderDetail{sec:small}{Q}{restriction}
+  {The bound is on the number of cells. The argument need not find a cheapest subset of the input purchase.}
+\ReaderSymbol{sec:small}{D}{Failed cells}{Subset of the original purchase}
+  {The same failure set is applied to both purchases. At most $f$ cells fail, including any failures outside the retained subset.}{}{tm-small}
+\ReaderSymbol{sec:small}{r}{Residual target}{Positive integer}
+  {After removing the free pivots we need the first $r=k-h$ singular value orders of the remaining rows.}{}{proof-tm-small}
+\ReaderDetail{sec:small}{r}{restriction}
+  {The residual argument applies only when $h<k$.}
+\ReaderSymbol{sec:small}{s}{Tuple size}{Nonnegative integer}
+  {Take the smaller of the residual target and the current rank of the available purchased columns. A zero size stops the selection.}{}{par:layers}
+\ReaderSymbol{sec:small}{U}{Maximum-volume tuple}{Matrix of independent columns}
+  {Its $s$ columns have the largest Euclidean volume among the tuples available this round. All of their cells are retained.}{}{par:layers}
+\ReaderSymbol{sec:small}{g}{Available column}{Residual vector}
+  {Any purchased column still available at the start of the round, whether selected or discarded.}{}{par:height}
+\ReaderSymbol{sec:small}{H}{Test subspace}{Linear subspace}
+  {Measure each column's distance from this subspace of the remaining coordinates. The subspace can vary with $t$.}{}{par:height}
+\ReaderDetail{sec:small}{H}{restriction}
+  {Its dimension is strictly smaller than $r$ so that projecting a full tuple onto it lowers rank.}
+\ReaderSymbol{sec:small}{\operatorname{dist}}{Distance to a subspace}{Nonnegative real}
+  {Euclidean norm of the residual after orthogonal projection onto the given subspace.}{}{par:height}
+\ReaderSymbol{sec:small}{u}{Selected column}{Residual vector}
+  {A member of the tuple $U$. The largest distance among these columns controls the distance of every available column.}{}{par:height}
+\ReaderSymbol{sec:small}{c}{Projection coefficients}{Real vector}
+  {These coefficients express the orthogonal projection of $g$ in the independent columns of $U$.}{}{par:height}
+\ReaderSymbol{sec:small}{w}{Perpendicular residual}{Residual vector}
+  {Subtracting the projection $Uc$ from $g$ leaves this vector orthogonal to every column of $U$.}{}{par:height}
+\ReaderSymbol{sec:small}{i}{Column index}{Positive integer}
+  {The position replaced by $g$ in the selected tuple. In the sum the tuple has all $r$ columns.}{}{par:height}
+\ReaderSymbol{sec:small}{c_i}{Projection coefficient}{Real number}
+  {Coefficient of the column in position $i$. Maximal volume forces its absolute value to be at most one.}{}{par:height}
+\ReaderSymbol{sec:small}{V}{Column volume}{Nonnegative real}
+  {The Euclidean volume of the parallelotope spanned by the given columns. The empty tuple has volume one.}{}{par:height}
+\ReaderSymbol{sec:small}{U_{-i}}{Omitted-column tuple}{Matrix}
+  {Remove the column at position $i$ from $U$. Its remaining columns span the corresponding facet.}{}{par:height}
+\ReaderSymbol{sec:small}{\sigma_r}{Last singular value}{Positive real}
+  {The singular value in position $r$ in decreasing order. The tuple has $r$ independent columns where this notation occurs.}{}{par:height}
+% Choosing channels for a constant gap
+\ReaderSymbol{sec:zero}{k}{Protected modes}{Positive integer}
+  {The purchase must keep at least $k$ gaps above the required scale after each permitted failure.}
+  {}{sec:zero}
+\ReaderDetail{sec:zero}{k}{restriction}{The requested count is at most $d$. The protected directions may vary with the failure.}
+\ReaderSymbol{sec:zero}{t}{Rarity parameter}{Positive real}
+  {We compare powers of $t$ as it decreases to zero.}
+  {}{sec:zero}
+\ReaderSymbol{sec:zero}{\gamma}{Allowed slowdown exponent}{Nonnegative rational}
+  {Each protected gap must be at least a positive constant times $t^\gamma$.}
+  {}{sec:zero}
+\ReaderDetail{sec:zero}{\gamma}{restriction}{The exponent is fixed for the complexity comparison. Zero gives a constant gap.}
+\ReaderSymbol{sec:zero}{f}{Failure budget}{Nonnegative integer}
+  {Any set of at most $f$ opened channels may lose its ability to reveal exact records.}
+  {}{sec:zero}
+\ReaderSymbol{sec:zero}{P}{Purchase}{Set of cells}
+  {These cells are opened before failures. Each surviving purchase reveals every visit.}
+  {}{tm-zero}
+\ReaderSymbol{sec:zero}{d}{Dimension}{Positive integer}
+  {The feature vectors have $d$ coordinates and full affine span.}
+  {}{tm-zero}
+\ReaderSymbol{sec:zero}{V_0}{Free space}{Rational subspace}
+  {Take the span of the limiting free columns. These directions survive every failure.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{V_j}{Cell space}{Rational subspace}
+  {The limiting normalized columns of a fully revealed cell $j$ span this space.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{j}{Candidate cell}{Cell index}
+  {The replacement argument fixes a cell outside the retained union and finds a substitute for it.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{L}{Purchase size bound}{Positive integer}
+  {At least one optimum uses no more than $k(f+1)$ cells if a feasible purchase exists. This also bounds the number of passes needed.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{m}{Number of tensor factors}{Positive integer}
+  {The number of ways to delete at most $f$ of $L-1$ other cells bounds the number of simultaneous replacement tests.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{i}{Deletion size}{Nonnegative integer}
+  {The binomial sum counts scenarios that delete exactly $i$ other cells, from zero through $f$.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{a}{Number of new directions}{Nonnegative integer}
+  {The exterior degree runs from zero to $k$. Each deletion selects the degree equal to the rank still needed.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{\bigwedge^a}{Exterior power}{Space of alternating products}
+  {A product of $a$ vectors survives passage to the quotient exactly when their images are independent. Degree zero gives the scalar line.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{U_j}{Exterior powers of one cell}{Direct sum}
+  {Collect the exterior powers of $V_j$ from degree zero through $k$ to test all possible rank deficits.}
+  {}{proof-tm-zero}
+\ReaderSymbol{sec:zero}{Z_j}{Joint test space}{Tensor power}
+  {A separate copy of $U_j$ for each test lets one functional require that the same cell pass every test.}
+  {}{proof-tm-zero}
+\ReaderDetail{sec:zero}{Z_j}{fact}{Unused factors take the scalar projection.}
+\ReaderSymbol{sec:zero}{W}{Other surviving directions}{Subspace}
+  {For one deletion, sum the free space and the remaining cell spaces except for cell $j$.}
+  {}{proof-tm-zero}
+% A positive allowance for slowing down
+\ReaderUse{sec:positive}{sec:zero}{k}
+\ReaderUse{sec:positive}{sec:zero}{d}
+\ReaderUse{sec:positive}{sec:zero}{f}
+\ReaderUse{sec:positive}{sec:zero}{\gamma}
+\ReaderUse{sec:positive}{sec:zero}{t}
+\ReaderSymbol{sec:positive}{\mathrm{W}[1]}{Parameterized complexity class}{Complexity class}
+  {Hardness here means that finding a clique of the requested size reduces to the setup decision with dimension bounded in terms of that size.}
+  {}{tm-positive}
+\ReaderSymbol{sec:positive}{r}{Requested clique size}{Positive integer}
+  {The reduction chooses one vertex in each of $r$ positions and checks every pair.}
+  {}{sec:positive}
+\ReaderDetail{sec:positive}{r}{restriction}{The construction uses sizes from two through the vertex count.}
+\ReaderSymbol{sec:positive}{m}{Slot count}{Positive integer}
+  {There is one slot for each position and one for each pair. The setup budget equals this count.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{p}{Incidence check count}{Positive integer}
+  {Two checks per pair compare its selected edge with its two selected endpoints.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{q}{Option vector}{Integer column}
+  {In each incidence check an option contributes a vertex identifier, its negative or zero.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{s}{Feature scaling parameter}{Positive real}
+  {Its square equals the smaller weight $t^\gamma$. Scaling non-source coordinates by its reciprocal keeps complete information well conditioned.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{\mathbf{1}}{Ones column}{Vector}
+  {One entry per slot makes multiplication by this column sum the chosen option vectors.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{e_i}{Slot axis}{Unit vector}
+  {The option for slot $i$ carries this axis in the slot coordinates.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{i}{Slot index}{Positive integer}
+  {Index of a vertex or edge slot among the $m$ slots.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{e_\ell}{Check axis}{Unit vector}
+  {The two mirror cells supply a small amount of free information on this check coordinate.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{\ell}{Check index}{Positive integer}
+  {Index of one of the $p$ incidence checks.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{\theta}{Exponential family parameter}{Real vector}
+  {The stated features and weights specify a family evaluated at the zero parameter.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{Q}{Chosen options}{Integer matrix}
+  {Column $i$ is the option selected for slot $i$. Its row sums are the endpoint discrepancies.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{I}{Identity block}{Square matrix}
+  {The block acts on slot or check coordinates according to its position.}
+  {}{proof-tm-positive}
+\ReaderSymbol{sec:positive}{F}{Scaled observed factor}{Square matrix}
+  {The product with its transpose is comparable to the scaled observed information after one option is chosen per slot.}
+  {}{proof-tm-positive}
+\ReaderDetail{sec:positive}{F}{restriction}{The check columns omit a factor bounded above and below by positive constants.}
+\ReaderSymbol{sec:positive}{a}{Missing slots}{Nonnegative integer}
+  {Each slot lacking an option leaves a missing projected dimension in both copies.}
+  {}{proof-tm-positive}
+
+\ReaderUse{sec:conclusion}{sec:portfolio}{t}
+\ReaderUse{sec:conclusion}{sec:portfolio}{y}
