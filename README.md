@@ -1,5 +1,7 @@
 # How Many Labels Keep EM Fast When Follow-Up Fails?
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25473335-blue.svg)](https://doi.org/10.5281/zenodo.25473335) · Originally published 2026-12-21 ([10.5281/zenodo.25473336](https://doi.org/10.5281/zenodo.25473336))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/tropical-missing-information/main.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
