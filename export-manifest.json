@@ -1,5 +1,5 @@
 {
-  "content_sha256": "c674bff21ac4c6628192c8c30d08f454c228bad11df90198fa3c7408193a5fc5",
+  "content_sha256": "be78b6abe1cdcf7a1f85c409e11085f8c44f300ea82f67d6bd0df1362846e8a6",
   "excluded_path_count": 2,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "a431a3b750ba0331a05ea087d974c99d2ab5a685f4df822af1aafc7cea5c34aa",
+      "sha256": "53543664ee236b6171c225799586a45ef9061ce010db17f060d075758e701da1",
       "source_blob": null
     },
     {
@@ -101,13 +101,13 @@
       "source_blob": "66b136bd4ee5bbe2e5a71bcc12381ce61eb18385"
     },
     {
-      "bytes": 1195,
+      "bytes": 314,
       "mode": "100644",
       "path": "interactive/diagrams.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "3c4a518609e5c80b85604b58885e6afc1161b51a78f52b425c0da86661b49571",
-      "source_blob": "77670978b742ec8caf14c6f504f47aa24c46f08a"
+      "sha256": "1c2aae2ab241e973f4b7a75b76b012afdf807b54fdfefa59ef5da77c0896d309",
+      "source_blob": "745fa39bb0cef4fdf453f2f7edea8c65262eae7f"
     },
     {
       "bytes": 329626,
@@ -137,13 +137,13 @@
       "source_blob": "5e895ace0a8bf3c05d363710d6c2b34ac6a72746"
     },
     {
-      "bytes": 1526,
+      "bytes": 1540,
       "mode": "100644",
       "path": "overview.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "d4b6fdb1055efa9220d74e9a8aa75539adbcbfa7d378d2eb41fe989537d08b7f",
-      "source_blob": "5fe36eb161b3871d9c96310e8a61ceee6869c2dc"
+      "sha256": "177fa88c74af77dd3eccb930a036bf6d64f33b25b5c4a92655bbdef102bba2ee",
+      "source_blob": "d5e462f470e521c8bbfa66f4c3a497d6218a0355"
     },
     {
       "bytes": 1755,
@@ -153,6 +153,15 @@
       "role": "manuscript-source",
       "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
       "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
+      "bytes": 248,
+      "mode": "100644",
+      "path": "release-history.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "d4c51243e8edc4ba9ce04905f8e79154e89e79b6c6759525c0b6710878127324",
+      "source_blob": "698586082a24cc7669e0275be772efe0651ba96c"
     },
     {
       "bytes": 1550,

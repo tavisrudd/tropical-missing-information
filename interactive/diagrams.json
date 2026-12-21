@@ -1,49 +1,6 @@
 {
   "backup": {
     "figure": "fig:backup",
-    "states": [
-      {
-        "label": "Intact",
-        "pieces": [
-          [
-            0,
-            0,
-            33,
-            100,
-            33.5
-          ]
-        ],
-        "text": "Both cells resolve the missing direction. If neither fails, opening the rare cell alone costs 2."
-      },
-      {
-        "label": "Lose A",
-        "pieces": [
-          [
-            33,
-            0,
-            34,
-            100
-          ]
-        ],
-        "text": "The rare cell C survives. Sampling a fraction t of visits of order t² takes order t³ labels per observation."
-      },
-      {
-        "label": "Lose C",
-        "pieces": [
-          [
-            67,
-            0,
-            33,
-            100,
-            33.5
-          ]
-        ],
-        "text": "The mixed cell A must now carry the full load. Sampling the same fraction t of visits of order t takes order t² labels per observation."
-      },
-      {
-        "label": "Compare",
-        "text": "Surviving either loss requires both channels. The setup price is 3 + 2. The more frequent visits to A determine the order of the label bill."
-      }
-    ]
+    "caption": "Without failures, C alone costs 2. To survive either loss, open both channels for 3 + 2 = 5. Sampling a fraction t of visits costs order t³ labels per observation at C and order t² at A. The more frequent visits to A dominate the combined bill."
   }
 }

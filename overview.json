@@ -2,7 +2,7 @@
   "context": "Suppose two laboratories can resolve the same missing distinction. One tests a rare category. The other has to screen a much larger group. How many extra tests must a study budget for if it needs to keep working when either laboratory closes?",
   "figure": {
     "title": "Which channel can replace the other?",
-    "text": "Remove the mixed cell, then the rare cell. In both cases the remaining channel can resolve the missing direction. Compare the number of visits on which it must make a sampling decision."
+    "text": "Compare losing the mixed cell with losing the rare cell. In both cases the remaining channel can resolve the missing direction. Compare the number of visits on which it must make a sampling decision."
   },
   "results": [
     [
