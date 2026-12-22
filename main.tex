@@ -155,6 +155,51 @@ the mixed cell and the square marks the rare cell. Channel $B$ supplies
 no information along $y$.}\label{fig:backup}
 \end{figure}
 
+\subsection*{Classical context and related literature}
+
+In incomplete-data estimation, the missing-information principle of
+Orchard and Woodbury~\cite{OrchardWoodbury} and the general EM
+framework of Dempster, Laird and Rubin~\cite{DempsterLairdRubin}
+govern local convergence through the matrix fraction of missing
+information $I^{-1}L$ (Proposition~\ref{prop:em}). Global convergence
+to stationary points was analyzed by Wu~\cite{Wu1983}, and Meng and
+Rubin~\cite{MengRubin} used the same derivative operator to extract
+asymptotic covariance matrices from EM iterates. More recently,
+Balakrishnan, Wainwright and Yu~\cite{BalakrishnanWainwrightYu}
+connected local contraction of population EM to finite-sample
+guarantees. Our analysis operates at this local population level,
+tracking how the generalized eigenvalues of $O=I-L$ relative to $I$
+scale as rare-event weights vanish.
+
+Choosing which categories to follow up connects local EM progress to
+optimal experimental design and two-phase sampling. Classical optimal
+design compares information matrices in the Loewner order, from the
+equivalence theorem of Kiefer and Wolfowitz~\cite{KieferWolfowitz} to
+the general theory of Pukelsheim~\cite{Pukelsheim}; robustness of
+designs when observations drop out or fail goes back to Herzberg and
+Andrews~\cite{HerzbergAndrews}. In survey and validation studies,
+Neyman~\cite{Neyman} introduced two-phase sampling for efficient
+allocation, and Robins, Rotnitzky and Zhao~\cite{RobinsRotnitzkyZhao}
+developed semiparametric estimation with missing covariates under
+two-phase validation designs. Here the objective is the slowest local
+EM gap rather than a scalar variance functional, and a single sampling
+plan must remain valid under worst-case failures of whole channels.
+
+As the rarity parameter $t$ tends to zero, the column orders and
+determinantal volumes in Sections~\ref{sec:normalize}--\ref{sec:cuts}
+belong to valuated matroids and tropical linear algebra, following
+Dress and Wenzel~\cite{DressWenzel}, Murota~\cite{Murota}, and
+Maclagan and Sturmfels~\cite{MaclaganSturmfels}. For the resulting
+channel-selection problem at a constant gap
+(Section~\ref{sec:zero}), the fixed-parameter algorithm uses exterior
+and tensor powers in the spirit of parameterized matroid optimization
+using representative families, initiated by Marx~\cite{Marx2009} and
+developed systematically by Fomin, Lokshtanov, Panolan and
+Saurabh~\cite{FominLokshtanovPanolanSaurabh}. When a positive power
+of slowdown is permitted (Section~\ref{sec:positive}), cancellation
+across weight levels breaks this finite-span reduction and yields
+$\mathrm{W}[1]$-hardness.
+
 \section{From labels to local progress}\label{sec:rate}
 \ReaderFocus{prop:em}
 Consider a finite exponential family with positive base weights and
@@ -851,37 +896,81 @@ the design and gives no bound on the time needed to enter a
 neighborhood of the true parameter.
 
 \input{disclosure}
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{BalakrishnanWainwrightYu} S. Balakrishnan, M. J. Wainwright and B. Yu.
+Statistical guarantees for the EM algorithm: From population to sample-based analysis.
+\href{https://doi.org/10.1214/16-AOS1435}{The Annals of Statistics 45 (2017), 77--120}.
 \bibitem{BentertBases} M. Bentert, F. V. Fomin, P. A. Golovach and L. Morelle.
-Fault-Tolerant Matroid Bases.
+Fault-Tolerant Matroid Bases (2025).
 \href{https://arxiv.org/abs/2506.22010v1}{arXiv:2506.22010v1}.
-\bibitem{IndykHeight} P. Indyk, S. Mahabadi, S. Oveis Gharan and A. Rezaei.
-Composable Core-sets for Determinant Maximization: A Simple Near-Optimal Algorithm.
-\href{https://arxiv.org/abs/1907.03197v1}{arXiv:1907.03197v1}.
-\bibitem{MahabadiLayers} S. Mahabadi and T.-D. Vuong.
-Composable Coresets for Constrained Determinant Maximization and Beyond.
-\href{https://arxiv.org/abs/2211.00289v2}{arXiv:2211.00289v2}.
+\bibitem{DempsterLairdRubin} A. P. Dempster, N. M. Laird and D. B. Rubin.
+Maximum likelihood from incomplete data via the EM algorithm.
+\href{https://doi.org/10.1111/j.2517-6161.1977.tb01600.x}{Journal of the Royal Statistical Society: Series B (Methodological) 39 (1977), 1--38}.
 \bibitem{DowneyFellows} R. G. Downey and M. R. Fellows.
 Fixed-parameter tractability and completeness II: On completeness for W[1].
 \href{https://doi.org/10.1016/0304-3975(94)00097-3}{Theoretical Computer Science 141 (1995), 109--131}.
-\href{https://homepages.ecs.vuw.ac.nz/~downey/publications/2.pdf}{Author version}.
+\bibitem{DressWenzel} A. W. M. Dress and W. Wenzel.
+Valuated matroids.
+\href{https://doi.org/10.1016/0001-8708(92)90028-J}{Advances in Mathematics 93 (1992), 214--250}.
+\bibitem{FominLokshtanovPanolanSaurabh} F. V. Fomin, D. Lokshtanov, F. Panolan and S. Saurabh.
+Efficient computation of representative families with applications in parameterized and exact algorithms.
+\href{https://doi.org/10.1145/2886094}{Journal of the ACM 63 (2016), Article 29, 1--60}.
+\bibitem{HerzbergAndrews} A. M. Herzberg and D. F. Andrews.
+Some considerations in the optimal design of experiments in non-optimal situations.
+\href{https://doi.org/10.1111/j.2517-6161.1976.tb01596.x}{Journal of the Royal Statistical Society: Series B (Methodological) 38 (1976), 284--289}.
+\bibitem{IndykHeight} P. Indyk, S. Mahabadi, S. Oveis Gharan and A. Rezaei.
+Composable Core-sets for Determinant Maximization: A Simple Near-Optimal Algorithm (2019).
+\href{https://arxiv.org/abs/1907.03197v1}{arXiv:1907.03197v1}.
+\bibitem{KieferWolfowitz} J. Kiefer and J. Wolfowitz.
+The equivalence of two extremum problems.
+\href{https://doi.org/10.4153/CJM-1960-030-4}{Canadian Journal of Mathematics 12 (1960), 363--366}.
 \bibitem{Kundu} M. Kundu, S. Nandi and S. Saurabh.
-When Elements Fail: Weighted Fault-Tolerant Matroid Bases.
+When Elements Fail: Weighted Fault-Tolerant Matroid Bases (2026).
 \href{https://arxiv.org/abs/2611.16333v1}{arXiv:2611.16333v1}.
 \bibitem{Matching} Y. Kurniawan et al.
-An information-matching approach to optimal experimental design and active learning.
+An information-matching approach to optimal experimental design and active learning (2024).
 \href{https://arxiv.org/abs/2411.02740v5}{arXiv:2411.02740v5}.
-\bibitem{Validation} J. Zou et al.
-Optimal Designs of Two-Phase Case-Control Studies for General Predictor Effects.
-\href{https://arxiv.org/abs/2211.05937v2}{arXiv:2211.05937v2}.
-\bibitem{Sensors} R. White et al.
-Robust Optimal Experimental Design Accounting for Sensor Failure.
-\href{https://arxiv.org/abs/2604.14497v1}{arXiv:2604.14497v1}.
 \bibitem{LiZhouWang} X. Li, J. Zhou and H. Wang.
-Gaussian Mixture Model with Rare Events.
+Gaussian Mixture Model with Rare Events (2024).
 \href{https://arxiv.org/abs/2405.16859v1}{arXiv:2405.16859v1}.
+\bibitem{MaclaganSturmfels} D. Maclagan and B. Sturmfels.
+Introduction to Tropical Geometry.
+Graduate Studies in Mathematics, Vol.~161, American Mathematical Society, 2015.
+\bibitem{MahabadiLayers} S. Mahabadi and T.-D. Vuong.
+Composable Coresets for Constrained Determinant Maximization and Beyond (2022).
+\href{https://arxiv.org/abs/2211.00289v2}{arXiv:2211.00289v2}.
+\bibitem{Marx2009} D. Marx.
+A parameterized view on matroid optimization problems.
+\href{https://doi.org/10.1016/j.tcs.2009.07.027}{Theoretical Computer Science 410 (2009), 4471--4479}.
+\bibitem{MengRubin} X.-L. Meng and D. B. Rubin.
+Using EM to obtain asymptotic variance-covariance matrices: The SEM algorithm.
+\href{https://doi.org/10.1080/01621459.1991.10475130}{Journal of the American Statistical Association 86 (1991), 899--909}.
+\bibitem{Murota} K. Murota.
+Matrices and Matroids for Systems Analysis.
+\href{https://doi.org/10.1007/978-3-642-03994-2}{Springer, 2000}.
+\bibitem{Neyman} J. Neyman.
+Contribution to the theory of sampling human populations.
+\href{https://doi.org/10.1080/01621459.1938.10503378}{Journal of the American Statistical Association 33 (1938), 101--116}.
+\bibitem{OrchardWoodbury} T. Orchard and M. A. Woodbury.
+A missing information principle: theory and applications.
+Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability, Vol.~1, University of California Press, 1972, 697--715.
+\bibitem{Pukelsheim} F. Pukelsheim.
+Optimal Design of Experiments.
+John Wiley \& Sons, 1993.
+\bibitem{RobinsRotnitzkyZhao} J. M. Robins, A. Rotnitzky and L. P. Zhao.
+Estimation of regression coefficients when some regressors are not always observed.
+\href{https://doi.org/10.1080/01621459.1994.10476818}{Journal of the American Statistical Association 89 (1994), 846--866}.
 \bibitem{SulaZheng} E. Sula and L. Zheng.
-On the Semi-supervised Expectation Maximization.
+On the Semi-supervised Expectation Maximization (2022).
 \href{https://arxiv.org/abs/2211.00537v2}{arXiv:2211.00537v2}.
+\bibitem{Sensors} R. White et al.
+Robust Optimal Experimental Design Accounting for Sensor Failure (2026).
+\href{https://arxiv.org/abs/2604.14497v1}{arXiv:2604.14497v1}.
+\bibitem{Wu1983} C. F. J. Wu.
+On the convergence properties of the EM algorithm.
+\href{https://doi.org/10.1214/aos/1176346060}{The Annals of Statistics 11 (1983), 95--103}.
+\bibitem{Validation} J. Zou et al.
+Optimal Designs of Two-Phase Case-Control Studies for General Predictor Effects (2022).
+\href{https://arxiv.org/abs/2211.05937v2}{arXiv:2211.05937v2}.
 \end{thebibliography}
 \end{document}
