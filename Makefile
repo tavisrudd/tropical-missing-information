@@ -8,8 +8,9 @@ check: metadata
 metadata:
 	python3 verification/check_annotations.py
 
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
 check update:
-	nix develop 'path:.#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
+	nix develop 'path:./toolchain#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
 
 typeset:
 	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
