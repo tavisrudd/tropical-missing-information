@@ -1,5 +1,5 @@
 {
-  "content_sha256": "bfa7b9e48fb9ecdde25fc92af92fe762bcbb9feac3218ffee4356315cb9fb830",
+  "content_sha256": "897e3212fa4591a976c6e13c8aa6334353eac027a2209ff7b305ab715978ed57",
   "excluded_path_count": 2,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "f97d83da58d6a69e1320619f9fb4096b50bef158dd3161c31f5980fa4d8690a2",
+      "sha256": "4ef8bfb2a739500ec5defb7d8bd9233df394c4b02611a405ed1d512b56615cf0",
       "source_blob": null
     },
     {
@@ -209,13 +209,13 @@
       "source_blob": "c709e2a9deed3e2b1d5d7dc07323229ef284935b"
     },
     {
-      "bytes": 1505,
+      "bytes": 1398,
       "mode": "100644",
       "path": "verification/imported-sources.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "3433957adb85542e08cfae0aa74049783ff644b4964a253e203cdcfe9109bc61",
-      "source_blob": "d4149ce11875182d084a6f6e2f4b991e3a6aefe8"
+      "sha256": "0dcdafb5a494853f564af5c75f7049fde775f35572a6420d17afe529a287a93a",
+      "source_blob": "c06954fe8aa652bc3aecd31c84be56d0131b035d"
     }
   ],
   "github": "tavisrudd/tropical-missing-information",
